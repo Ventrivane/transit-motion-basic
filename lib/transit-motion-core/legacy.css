@@ -1,0 +1,55 @@
+/* Copyright (c) 2026 Ventrivane. SPDX-License-Identifier: MIT.
+ * Basic library only; see LICENSE-BASIC.txt. */
+.transit-link{position:relative}
+.transit-pending[data-pending=true]{position:absolute;left:0;right:0;bottom:-3px;height:2px;background:currentColor;animation:transit-pulse .6s infinite alternate;pointer-events:none}
+.transit-pending[data-pending=false]{display:none}
+.transit-motion{position:fixed;inset:0;z-index:10;pointer-events:none;display:flex;align-items:center;justify-content:center;animation-duration:var(--transit-phase-ms,140ms);animation-timing-function:cubic-bezier(.25,.1,.25,1);animation-fill-mode:both;overflow:hidden;background:var(--transit-accent);opacity:1}
+.transit-motion.transit-in-container{position:absolute}
+.transit-motion[data-phase=covered]{animation:none;opacity:1;clip-path:none;background:var(--transit-accent)}
+.transit-brand{flex:0 1 auto;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 clamp(24px,5vw,56px)/1.15 system-ui,sans-serif;letter-spacing:-.06em;padding:.28em .55em;color:var(--transit-ink);background:var(--transit-accent);border-radius:.16em}
+.transit-image-brand{display:flex;align-items:center;justify-content:center;max-width:90%;max-height:75%;padding:clamp(4px,1vw,12px);border:1px solid #0002;background:#fff;border-radius:12px}
+.transit-brand-image{display:block;max-width:min(40vw,180px);max-height:min(28vh,120px);width:auto;height:auto;object-fit:contain}
+.transit-logo[data-phase=cover]{animation-name:transit-fade-in}
+.transit-logo[data-phase=reveal]{animation-name:transit-fade-out}
+.transit-curtain[data-phase=cover]{animation-name:transit-sweep-in}
+.transit-curtain[data-phase=reveal]{animation-name:transit-sweep-out}
+.transit-iris[data-phase=cover]{animation-name:transit-iris-in}
+.transit-iris[data-phase=reveal]{animation-name:transit-iris-out}
+.transit-line[data-phase=cover]{animation-name:transit-line-in}
+.transit-line[data-phase=reveal]{animation-name:transit-line-out}
+.transit-bar{height:3px;position:absolute;left:0;right:0;top:0;background:var(--transit-ink);opacity:.28;transform-origin:left}
+.transit-line[data-phase=cover] .transit-bar{animation:transit-line-grow var(--transit-phase-ms) ease both}
+.transit-split{background:transparent}
+.transit-split::before,.transit-split::after{content:"";position:absolute;top:0;bottom:0;width:calc(50% + 1px);background:var(--transit-accent);transform:translateX(0);animation-duration:var(--transit-phase-ms,140ms);animation-timing-function:cubic-bezier(.25,.1,.25,1);animation-fill-mode:both}
+.transit-split::before{left:0}.transit-split::after{right:0}
+.transit-split[data-phase=cover]{animation-name:transit-split-cover}
+.transit-split[data-phase=reveal]{animation-name:transit-split-reveal}
+.transit-split[data-phase=cover]::before{animation-name:transit-split-left-in}
+.transit-split[data-phase=cover]::after{animation-name:transit-split-right-in}
+.transit-split[data-phase=reveal]::before{animation-name:transit-split-left-out}
+.transit-split[data-phase=reveal]::after{animation-name:transit-split-right-out}
+/* The wordmark belongs to the joined curtain, not a floating card. The PNG
+   backing remains intentional, but both variants fade only while the panels touch. */
+.transit-split .transit-brand{z-index:1}
+.transit-split .transit-brand:not(.transit-image-brand){background:transparent;padding:0;border-radius:0}
+.transit-split[data-phase=cover] .transit-brand{animation:transit-split-brand-in var(--transit-phase-ms) ease both}
+.transit-split[data-phase=reveal] .transit-brand{animation:transit-split-brand-out var(--transit-phase-ms) ease both}
+@keyframes transit-pulse{to{opacity:.25}}
+@keyframes transit-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes transit-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes transit-sweep-in{0%{clip-path:polygon(0 0,0 0,0 100%,0 100%)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes transit-sweep-out{0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}}
+@keyframes transit-iris-in{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(150% at 50% 50%)}}
+@keyframes transit-iris-out{from{clip-path:circle(150% at 50% 50%)}to{clip-path:circle(0% at 50% 50%)}}
+@keyframes transit-line-in{from{clip-path:inset(0 0 calc(100% - 3px) 0)}to{clip-path:inset(0)}}
+@keyframes transit-line-out{from{clip-path:inset(0)}to{clip-path:inset(100% 0 0 0)}}
+@keyframes transit-line-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes transit-split-cover{from{opacity:1}to{opacity:1}}
+@keyframes transit-split-reveal{from{opacity:1}to{opacity:1}}
+@keyframes transit-split-left-in{0%{transform:translateX(-100%)}74%,100%{transform:translateX(0)}}
+@keyframes transit-split-right-in{0%{transform:translateX(100%)}74%,100%{transform:translateX(0)}}
+@keyframes transit-split-brand-in{0%,74%{opacity:0}100%{opacity:1}}
+@keyframes transit-split-brand-out{0%{opacity:1}26%,100%{opacity:0}}
+@keyframes transit-split-left-out{0%,26%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+@keyframes transit-split-right-out{0%,26%{transform:translateX(0)}100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.transit-motion{display:none!important}.transit-pending{animation:none!important}::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation-duration:0s!important;animation-delay:0s!important}}
