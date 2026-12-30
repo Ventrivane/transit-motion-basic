@@ -1,6 +1,8 @@
-# Transit Motion Basic
+# Transit Motion
 
-**15 free page transitions for Next.js App Router.** All styles are MIT licensed, including commercial use.
+**Page transitions for Next.js App Router.**
+
+This repository distributes the **Basic** category: 15 free MIT-licensed styles, including commercial use. **Pro** is the separate paid category; its source is not included here.
 
 Transit Motion covers the old page before committing navigation and reveals the new page afterward. Choose a style for each link, use a brand name, or select from a destination category.
 
