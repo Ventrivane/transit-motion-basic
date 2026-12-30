@@ -20,7 +20,7 @@ Or download [the pinned registry JSON](https://raw.githubusercontent.com/Ventriv
 npx shadcn@4.24.1 add ./transit-motion-basic.json
 ```
 
-Expected SHA-256: `fa10f47a2d7691b0b48a87630aab011d68cd8723ca1a186844c8be2e1110c63f`. The download-then-local-file CLI route was verified with the identical runtime source in the preview. The CLI may need network for its own dependencies.
+Expected SHA-256: `fa10f47a2d7691b0b48a87630aab011d68cd8723ca1a186844c8be2e1110c63f`. The download-then-local-file route was verified on this exact stable registry in a fresh Next.js project with no shadcn configuration: all six files matched, the package/config/global CSS remained unchanged, the production build succeeded, and navigation passed in Chromium and WebKit. The direct URL command depends on your network and could not be exercised through our test environment’s proxy; use the verified local-file route if it fails.
 
 The installer creates six readable source files under `lib/transit-motion-core/`. No Tailwind configuration or additional app runtime dependency is needed. The CLI may need to download its own dependencies.
 
