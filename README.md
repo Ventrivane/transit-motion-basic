@@ -4,7 +4,7 @@
 
 Transit Motion covers the old page before committing navigation and reveals the new page afterward. Choose a style for each link, use a brand name, or select from a destination category.
 
-[Try the existing demo](https://transit-motion.ventrivane.workers.dev/) (five original styles; the expanded gallery is not yet deployed).
+[Try the live collection](https://transit-motion.ventrivane.workers.dev/gallery/). The collection includes all 15 Basic styles and additional interactive Pro previews. Only Basic styles are available in this MIT installer. The [original five-style demo](https://transit-motion.ventrivane.workers.dev/) remains available.
 
 ## Installation
 
@@ -14,11 +14,13 @@ This tagged preview contains all 15 Basic styles. Tested with Next.js 16.5.3, Re
 npx shadcn@4.24.1 add https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1-preview.1/registry/transit-motion-basic.json
 ```
 
-Or download [the registry JSON](registry/transit-motion-basic.json) and use:
+Or download [the pinned registry JSON](https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1-preview.1/registry/transit-motion-basic.json) and use:
 
 ```bash
 npx shadcn@4.24.1 add ./transit-motion-basic.json
 ```
+
+Expected SHA-256: `ef2b47857e54f77aa806a75a9f610ad02d115db93650d0ff258cc5a9b19352e0`. The download-then-local-file CLI route has been verified; the CLI may need network for its own dependencies.
 
 The installer creates six readable source files under `lib/transit-motion-core/`. No Tailwind configuration or additional app runtime dependency is needed. The CLI may need to download its own dependencies.
 
@@ -34,7 +36,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <MotionProvider logo="YOUR BRAND" defaultMotion="print-folio">
+        <MotionProvider defaultMotion="print-folio">
           {children}
         </MotionProvider>
       </body>
@@ -42,6 +44,8 @@ export default function RootLayout({ children }) {
   );
 }
 ```
+
+Preserve the document language of your existing layout. Omit `logo` for no creator name; optionally use `logo="星乃ひかり"` as an example.
 
 Use MotionLink where you want to animate internal navigation:
 
