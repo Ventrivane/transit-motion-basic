@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.1
+
+- First stable Basic release: all 15 previously verified MIT styles. Runtime source is unchanged from the preview.
+- Add the source registry manifest for shadcn discovery.
+- Publish a pinned version with verified registry integrity. Previous preview releases remain immutable.
+
 ## v0.6.1-preview.1
 
 - One MIT source installer includes all 15 Basic styles: five essentials and ten additional collection transitions.

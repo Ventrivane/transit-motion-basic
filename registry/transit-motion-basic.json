@@ -6,7 +6,7 @@
   "author": "Ventrivane",
   "description": "Fifteen cover-then-reveal effects under one Next.js App Router provider.",
   "meta": {
-    "version": "0.6.1-preview.1",
+    "version": "0.6.1",
     "license": "MIT",
     "styles": [
       "logo",
