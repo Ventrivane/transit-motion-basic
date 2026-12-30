@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "transit-motion",
+  "homepage": "https://transit-motion.ventrivane.workers.dev/gallery/",
+  "items": [
+    {
+      "type": "registry:item",
+      "title": "Transit Motion Basic",
+      "description": "Fifteen cover-then-reveal effects under one Next.js App Router provider.",
+      "name": "basic",
+      "files": [
+        {
+          "path": "lib/transit-motion-core/motion.jsx",
+          "type": "registry:file",
+          "target": "~/lib/transit-motion-core/motion.jsx"
+        },
+        {
+          "path": "lib/transit-motion-core/motion.css",
+          "type": "registry:file",
+          "target": "~/lib/transit-motion-core/motion.css"
+        },
+        {
+          "path": "lib/transit-motion-core/catalog.mjs",
+          "type": "registry:file",
+          "target": "~/lib/transit-motion-core/catalog.mjs"
+        },
+        {
+          "path": "lib/transit-motion-core/legacy.jsx",
+          "type": "registry:file",
+          "target": "~/lib/transit-motion-core/legacy.jsx"
+        },
+        {
+          "path": "lib/transit-motion-core/legacy.css",
+          "type": "registry:file",
+          "target": "~/lib/transit-motion-core/legacy.css"
+        },
+        {
+          "path": "lib/transit-motion-core/LICENSE.txt",
+          "type": "registry:file",
+          "target": "~/lib/transit-motion-core/LICENSE.txt"
+        }
+      ]
+    }
+  ]
+}

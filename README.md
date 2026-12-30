@@ -8,19 +8,19 @@ Transit Motion covers the old page before committing navigation and reveals the 
 
 ## Installation
 
-This tagged preview contains all 15 Basic styles. Tested with Next.js 16.5.3, React 19.3.0, and shadcn 4.24.1.
+This stable release contains all 15 Basic styles. Tested with Next.js 16.5.3, React 19.3.0, and shadcn 4.24.1.
 
 ```bash
-npx shadcn@4.24.1 add https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1-preview.1/registry/transit-motion-basic.json
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1/registry/transit-motion-basic.json
 ```
 
-Or download [the pinned registry JSON](https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1-preview.1/registry/transit-motion-basic.json) and use:
+Or download [the pinned registry JSON](https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1/registry/transit-motion-basic.json) and use:
 
 ```bash
 npx shadcn@4.24.1 add ./transit-motion-basic.json
 ```
 
-Expected SHA-256: `ef2b47857e54f77aa806a75a9f610ad02d115db93650d0ff258cc5a9b19352e0`. The download-then-local-file CLI route has been verified; the CLI may need network for its own dependencies.
+Expected SHA-256: `fa10f47a2d7691b0b48a87630aab011d68cd8723ca1a186844c8be2e1110c63f`. The download-then-local-file route was verified on this exact stable registry in a fresh Next.js project with no shadcn configuration: all six files matched, the package/config/global CSS remained unchanged, the production build succeeded, and navigation passed in Chromium and WebKit. The direct URL command depends on your network and could not be exercised through our test environment’s proxy; use the verified local-file route if it fails.
 
 The installer creates six readable source files under `lib/transit-motion-core/`. No Tailwind configuration or additional app runtime dependency is needed. The CLI may need to download its own dependencies.
 
