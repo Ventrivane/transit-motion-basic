@@ -6,20 +6,22 @@ This repository distributes the **Basic** category: 15 free MIT-licensed styles,
 
 Transit Motion covers the old page before committing navigation and reveals the new page afterward. Choose a style for each link, use a brand name, or select from a destination category.
 
-[Try the live collection](https://transit-motion.ventrivane.workers.dev/gallery/). The collection includes all 15 Basic styles and additional interactive Pro previews. Only Basic styles are available in this MIT installer. The [original five-style demo](https://transit-motion.ventrivane.workers.dev/) remains available.
+[Try the live collection](https://transit-motion.ventrivane.workers.dev/gallery/). The collection includes all 15 Basic styles and additional interactive Pro previews. Only Basic styles are available in this MIT installer. The [Simple category](https://transit-motion.ventrivane.workers.dev/gallery/category/essentials/) includes the original five styles.
 
 ## Installation
 
 This stable release contains all 15 Basic styles. Tested with Next.js 16.5.3, React 19.3.0, and shadcn 4.24.1.
 
-```bash
-npx shadcn@4.24.1 add https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1/registry/transit-motion-basic.json
-```
-
-Or download [the pinned registry JSON](https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1/registry/transit-motion-basic.json) and use:
+Download [the pinned registry JSON](https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1/registry/transit-motion-basic.json) into your project root, then use the verified local-file method:
 
 ```bash
 npx shadcn@4.24.1 add ./transit-motion-basic.json
+```
+
+Alternatively, install directly from the pinned URL:
+
+```bash
+npx shadcn@4.24.1 add https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1/registry/transit-motion-basic.json
 ```
 
 Expected SHA-256: `fa10f47a2d7691b0b48a87630aab011d68cd8723ca1a186844c8be2e1110c63f`. The download-then-local-file route was verified on this exact stable registry in a fresh Next.js project with no shadcn configuration: all six files matched, the package/config/global CSS remained unchanged, the production build succeeded, and navigation passed in Chromium and WebKit. The direct URL command depends on your network and could not be exercised through our test environment’s proxy; use the verified local-file route if it fails.
@@ -49,7 +51,7 @@ export default function RootLayout({ children }) {
 
 Preserve the document language of your existing layout. Omit `logo` for no creator name; optionally use `logo="星乃ひかり"` as an example.
 
-Use MotionLink where you want to animate internal navigation:
+Use MotionLink where you want to animate internal navigation. In this example, create a page at `app/studio/page.jsx` (or `page.tsx` in a TypeScript project), or change `href` to an existing internal route:
 
 ```jsx
 // app/page.jsx
@@ -68,7 +70,7 @@ export default function Page() {
 
 | Category | Styles |
 | --- | --- |
-| Essentials | `logo`, `curtain`, `line`, `iris`, `split` |
+| Simple (API: `essentials`) | `logo`, `curtain`, `line`, `iris`, `split` |
 | Editorial | `print-folio`, `paper-tear` |
 | Playful | `pop-burst`, `dot-curtain` |
 | Entertainment | `ribbon-rush`, `film-gate` |
