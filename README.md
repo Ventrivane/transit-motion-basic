@@ -10,23 +10,28 @@ Transit Motion covers the old page before committing navigation and reveals the 
 
 ## Installation
 
-This stable release contains all 15 Basic styles. Tested with Next.js 16.5.3, React 19.3.0, and shadcn 4.24.1.
-
-Download [the pinned registry JSON](https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1/registry/transit-motion-basic.json) into your project root, then use the verified local-file method:
+From the root of an existing Next.js App Router project, run:
 
 ```bash
-npx shadcn@4.24.1 add ./transit-motion-basic.json
+npx shadcn@latest add https://transit-motion.ventrivane.workers.dev/r/transit-motion-basic-0.6.1.json
 ```
 
-Alternatively, install directly from the pinned URL:
+This installs the stable v0.6.1 Basic registry: 15 free MIT-licensed transitions. No manual download or additional app runtime dependency is required. The CLI may prompt for setup or overwrite confirmation depending on your project; review those prompts before continuing. The command adds six readable source files under `lib/transit-motion-core/`. The CLI may download its own dependencies.
+
+Continue with the [quick start](#quick-start) to integrate `MotionProvider` and `MotionLink` into your app. The command installs source files; it does not modify your app layout or links automatically. The library version is pinned in the URL, independently of the shadcn CLI version.
+
+<details>
+<summary>Alternative installation if direct URL access fails</summary>
+
+Download the [same versioned registry JSON](https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1/registry/transit-motion-basic.json) into your project root, then run:
 
 ```bash
-npx shadcn@4.24.1 add https://raw.githubusercontent.com/Ventrivane/transit-motion-basic/v0.6.1/registry/transit-motion-basic.json
+npx shadcn@latest add ./transit-motion-basic.json
 ```
 
-Expected SHA-256: `fa10f47a2d7691b0b48a87630aab011d68cd8723ca1a186844c8be2e1110c63f`. The download-then-local-file route was verified on this exact stable registry in a fresh Next.js project with no shadcn configuration: all six files matched, the package/config/global CSS remained unchanged, the production build succeeded, and navigation passed in Chromium and WebKit. The direct URL command depends on your network and could not be exercised through our test environment’s proxy; use the verified local-file route if it fails.
+The expected SHA-256 of both registry URLs is `fa10f47a2d7691b0b48a87630aab011d68cd8723ca1a186844c8be2e1110c63f`. The direct URL was verified in the v0.6.7 site release checks using the shadcn CLI and a prepared Next.js project. The downloaded-file route was verified without an existing shadcn configuration, including shadcn 4.24.2. The original stable release was tested with Next.js 16.5.3, React 19.3.0 and real Chromium/WebKit navigation. The tagged package remains unchanged.
 
-The installer creates six readable source files under `lib/transit-motion-core/`. No Tailwind configuration or additional app runtime dependency is needed. The CLI may need to download its own dependencies.
+</details>
 
 ## Quick start
 
@@ -85,7 +90,7 @@ For a random arrival within a category, use `motionCategory="editorial"` (or `es
 
 ## 日本語
 
-15種類の画面遷移をMITライセンスで無料配布します。商用サイトにも利用できます。上のコマンドでソースを追加し、ルートレイアウトを MotionProvider で包んで、対象リンクを MotionLink に変更してください。既存のライブラリから移行する場合は、まず新しいブランチで動作を確認してください。
+15種類の画面遷移をMITライセンスで無料配布します。商用サイトにも利用できます。既存のNext.js App Routerプロジェクトのルートで上のコマンドを実行するだけでソースを追加できます。JSONの手動ダウンロードは不要です。追加後、ルートレイアウトを MotionProvider で包んで、対象リンクを MotionLink に変更してください。既存のライブラリから移行する場合は、まず新しいブランチで動作を確認してください。
 
 ## Verify the release source
 
